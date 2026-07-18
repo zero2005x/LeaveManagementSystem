@@ -1,0 +1,72 @@
+﻿<%@ Master Language="vb" AutoEventWireup="false" CodeBehind="SiteMaster.master.vb" Inherits="LeaveManagementSystem.SiteMaster" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>電力公司差勤系統</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+        header { background: #0d3b66; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { font-size: 18px; margin: 0; }
+        nav a { color: #fff; text-decoration: none; margin-right: 16px; font-size: 14px; }
+        nav a:hover { text-decoration: underline; }
+        .userbox { font-size: 13px; }
+        .userbox a { color: #ffd166; margin-left: 12px; }
+        main { padding: 20px 24px; }
+        table { border-collapse: collapse; width: 100%; background: #fff; }
+        table th, table td { border: 1px solid #ddd; padding: 6px 10px; font-size: 13px; text-align: left; }
+        table th { background: #e8edf2; }
+        .btn { display: inline-block; padding: 6px 14px; background: #0d3b66; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; text-decoration: none; }
+        .btn-reject { background: #b33951; }
+        .badge { background: #e63946; color: #fff; border-radius: 10px; padding: 1px 7px; font-size: 11px; margin-left: 4px; }
+        .card { background: #fff; border-radius: 6px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+        .msg-error { color: #b33951; font-size: 13px; }
+        .msg-ok { color: #2a9d8f; font-size: 13px; }
+        input[type=text], input[type=password], input[type=date], input[type=email], select, textarea {
+            padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header>
+            <h1>電力公司差勤系統</h1>
+            <nav>
+                <asp:PlaceHolder ID="phEmployeeNav" runat="server" Visible="false">
+                    <a href="~/Employee/Dashboard.aspx" runat="server">首頁</a>
+                    <a href="~/Employee/NewRequest.aspx" runat="server">申請請假</a>
+                    <a href="~/Employee/MyRequests.aspx" runat="server">我的請假紀錄</a>
+                </asp:PlaceHolder>
+                <asp:PlaceHolder ID="phManagerNav" runat="server" Visible="false">
+                    <a href="~/Manager/Dashboard.aspx" runat="server">首頁</a>
+                    <a href="~/Manager/ApproveList.aspx" runat="server">待簽核</a>
+                </asp:PlaceHolder>
+                <asp:PlaceHolder ID="phHrNav" runat="server" Visible="false">
+                    <a href="~/Hr/Dashboard.aspx" runat="server">首頁</a>
+                    <a href="~/Hr/ApproveList.aspx" runat="server">最終簽核</a>
+                    <a href="~/Hr/Calendar.aspx" runat="server">請假月曆</a>
+                    <a href="~/Hr/Reports.aspx" runat="server">報表匯出</a>
+                </asp:PlaceHolder>
+                <asp:PlaceHolder ID="phAdminNav" runat="server" Visible="false">
+                    <a href="~/Admin/Dashboard.aspx" runat="server">首頁</a>
+                    <a href="~/Admin/Departments.aspx" runat="server">部門管理</a>
+                    <a href="~/Admin/Positions.aspx" runat="server">職位管理</a>
+                    <a href="~/Admin/Employees.aspx" runat="server">員工管理</a>
+                    <a href="~/Admin/LeaveTypes.aspx" runat="server">假別管理</a>
+                    <a href="~/Admin/Holidays.aspx" runat="server">假日管理</a>
+                    <a href="~/Admin/ApprovalFlows.aspx" runat="server">簽核流程設定</a>
+                </asp:PlaceHolder>
+            </nav>
+            <div class="userbox">
+                <asp:Label ID="lblUser" runat="server" />
+                <a href="~/Logout.aspx" runat="server">登出</a>
+            </div>
+        </header>
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+    </form>
+</body>
+</html>
